@@ -4,7 +4,11 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "node --watch --env-file=.env src/server.js",
+    "start": "node --env-file=.env src/server.js",
+    "worker": "node --watch --env-file=.env src/worker/outbox.js",
+    "test": "vitest run",
+    "spike": "node --env-file=.env scripts/spike-firebase.js"
   },
   "keywords": [],
   "author": "",
