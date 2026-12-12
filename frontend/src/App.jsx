@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import Categories from './pages/Categories.jsx';
 
 export default function App() {
   const [status, setStatus] = useState('checking...');
