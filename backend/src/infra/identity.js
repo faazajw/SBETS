@@ -34,5 +34,13 @@ export function createFirebaseIdentity({ webApiKey }) {
     revokeSessions: (uid) => auth.revokeRefreshTokens(uid),
     deleteUser: (uid) => auth.deleteUser(uid),
     verifyIdToken: (token) => auth.verifyIdToken(token, true),
+    verifyIdToken: async (token) => {
+  try {
+    return await auth.verifyIdToken(token, true);
+  } catch (err) {
+    console.error("🔥 FIREBASE VERIFY ERROR:", err.message); // Tambahkan ini
+    throw err;
+  }
+},
   };
 }

@@ -8,7 +8,8 @@
     "start": "node --env-file=.env src/server.js",
     "worker": "node --watch --env-file=.env src/worker/outbox.js",
     "test": "vitest run",
-    "spike": "node --env-file=.env scripts/spike-firebase.js"
+    "spike": "node --env-file=.env scripts/spike-firebase.js",
+    "seed:admin": "node --env-file=.env scripts/create-admin.js"
   },
   "keywords": [],
   "author": "",
