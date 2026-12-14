@@ -1,4 +1,1 @@
-// Replaced in step 4D by a re-export of getBudgetStatus.
-export async function budgetForMonth() {
-  return null;
-}
+export { getBudgetStatus as budgetForMonth } from './budgetService.js';

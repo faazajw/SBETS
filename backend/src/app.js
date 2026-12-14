@@ -10,6 +10,8 @@ import { profileRoutes, publicProfileRoutes } from './routes/profile.js';
 import { passwordResetRoutes } from './routes/passwordReset.js';
 import { accountRoutes } from './routes/account.js';
 import { transactionRoutes } from './routes/transactions.js';
+import { budgetRoutes } from './routes/budgets.js';
+import { overviewRoutes } from './routes/overview.js';
 
 export function createApp(deps) {
   const app = express();
@@ -29,15 +31,12 @@ export function createApp(deps) {
   app.use('/api/v1', requireAuth(deps));
   app.use('/api/v1', accountRoutes(deps)); 
   app.use('/api/v1', transactionRoutes(deps));  
-
-
+  app.use('/api/v1', budgetRoutes(deps)); 
+  app.use('/api/v1', overviewRoutes(deps)); 
 
   app.use('/api/v1', meRoutes(deps));
   app.use('/api/v1', profileRoutes(deps));
   app.use('/api/v1', categoryRoutes(deps));
-
-  // app.use('/api/v1', budgetRoutes(deps)); 
-  // app.use('/api/v1', overviewRoutes(deps)); 
 
   app.use(errorHandler);
   return app;
