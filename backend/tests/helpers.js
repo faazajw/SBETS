@@ -81,3 +81,30 @@ export async function defaultCategory(type = 'expense', name = null) {
       ORDER BY name LIMIT 1`, [type, name]);
   return rows[0].id;
 }
+
+// A user that exists in the database, in the fake identity provider, and has an open session.
+export async function makeAuthedUser({ email = 'faza@example.test', password = 'Abcdef12', status = 'active' } = {}) {
+  const uid = await identity.createUser(email, password);
+  const { rows } = await pool.query(
+    `INSERT INTO users (email, firebase_uid, display_name, status, currency_code, time_zone,
+                        email_verified_at, terms_version, terms_accepted_at)
+     VALUES ($1, $2, 'Faza', $3, 'IDR', 'Asia/Jakarta', now(), 'v1', now()) RETURNING id`,
+    [email, uid, status]);
+  const authTime = Math.floor(Date.now() / 1000);
+  await pool.query(`INSERT INTO sessions (user_id, auth_time) VALUES ($1, $2)`, [rows[0].id, authTime]);
+  return { id: rows[0].id, uid, email, password, headers: { Authorization: `Bearer test:${uid}:${authTime}` } };
+}
+
+// The raw token from the newest outbox email of a template (the token is part of the emailed link).
+export async function latestLinkToken(template) {
+  const { rows } = await pool.query(
+    `SELECT payload FROM outbox_messages WHERE template_key = $1 ORDER BY created_at DESC LIMIT 1`, [template]);
+  return rows[0].payload.link.split('token=')[1];
+}
+
+// The ids of the first n default expense categories (ordered by name).
+export async function expenseCategories(n = 2) {
+  const { rows } = await pool.query(
+    `SELECT id FROM categories WHERE user_id IS NULL AND type = 'expense' ORDER BY name LIMIT $1`, [n]);
+  return rows.map((r) => r.id);
+}
