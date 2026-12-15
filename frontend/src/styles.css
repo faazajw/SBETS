@@ -1,0 +1,35 @@
+:root { --green: #1a7f37; --yellow: #b58900; --red: #c62828; --line: #d0d7de; --bg: #f6f8fa; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #1f2328; background: var(--bg); }
+a { color: #0969da; }
+.container { max-width: 960px; margin: 0 auto; padding: 16px; }
+.narrow { max-width: 420px; margin: 32px auto; padding: 0 16px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+header.nav { background: #fff; border-bottom: 1px solid var(--line); }
+header.nav .container { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+nav { display: flex; flex-wrap: wrap; gap: 12px; }
+nav a.active { font-weight: 700; }
+.field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+.field.inline { flex-direction: row; align-items: center; gap: 8px; }
+.field input, .field select, .field textarea { padding: 8px; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+.error { color: var(--red); font-size: 0.9rem; }
+.success { color: var(--green); }
+.warning { color: var(--yellow); }
+.muted { color: #656d76; }
+button { padding: 8px 14px; border: 1px solid var(--line); border-radius: 6px; background: #fff; font: inherit; cursor: pointer; }
+button.primary { background: #0969da; border-color: #0969da; color: #fff; }
+button.danger { color: var(--red); border-color: var(--red); }
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.between { justify-content: space-between; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.stat { font-size: 1.3rem; font-weight: 700; }
+.bar { background: #e6e8eb; border-radius: 6px; height: 14px; overflow: hidden; }
+.bar > div { height: 100%; }
+.bar.green > div { background: var(--green); }
+.bar.yellow > div { background: var(--yellow); }
+.bar.red > div { background: var(--red); }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.tx-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
