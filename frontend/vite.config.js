@@ -1,18 +1,11 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
-  server: {
-    proxy: {
-      '/api': {
-        target: 'http://localhost:3000',
-        changeOrigin: true,
-      },
-    },
-  },
+  server: { proxy: { '/api': 'http://localhost:3000' } },
   test: {
-    environment: 'jsdom',
+    environment: 'jsdom',               // a browser-like DOM for component tests
     setupFiles: './src/setupTests.js',
   },
-})
+});

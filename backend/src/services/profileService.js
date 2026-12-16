@@ -42,7 +42,7 @@ export async function changePassword({ pool, identity }, userId, { currentPasswo
   if (!(await identity.verifyPassword(user.email, String(currentPassword ?? '')))) throw wrongPassword();
 
   await withTransaction(pool, async (db) => {
-    await identity.setPassword(user.firebase_uid, newPassword);   // if this fails, nothing below is saved
+    await identity.setPassword(user.firebase_uid, newPassword);
     await db.query(`UPDATE sessions SET revoked_at = now() WHERE user_id = $1 AND revoked_at IS NULL`, [userId]);
     await enqueueEmail(db, {
       userId, to: user.email, template: 'password_changed', payload: { name: user.display_name },
@@ -70,7 +70,7 @@ export async function requestEmailChange({ pool, identity }, userId, { newEmail,
       `INSERT INTO email_tokens (user_id, purpose, token_hash, new_email, expires_at)
        VALUES ($1, 'email_change', $2, $3, now() + interval '24 hours')`,
       [userId, hashToken(token), email]);
-    await enqueueEmail(db, {   // the link goes to the NEW address
+    await enqueueEmail(db, {
       userId, to: email, template: 'email_change',
       payload: { name: user.display_name, link: `${process.env.APP_URL}/confirm-email-change?token=${token}` },
     });
@@ -80,28 +80,30 @@ export async function requestEmailChange({ pool, identity }, userId, { newEmail,
 export async function confirmEmailChange({ pool, identity }, { token } = {}) {
   if (typeof token !== 'string' || token.length === 0) throw invalidLink();
 
-  const change = await withTransaction(pool, async (db) => {
-    const used = await db.query(
-      `UPDATE email_tokens SET used_at = now()
-        WHERE token_hash = $1 AND purpose = 'email_change' AND used_at IS NULL AND expires_at > now()
-        RETURNING user_id, new_email`, [hashToken(token)]);
-    if (used.rowCount === 0) throw invalidLink();
+  const tokenHash = hashToken(token);
 
-    const { user_id: userId, new_email: newEmail } = used.rows[0];
+  await withTransaction(pool, async (db) => {
+    const { rows } = await db.query(
+      `SELECT id, user_id, new_email
+         FROM email_tokens
+        WHERE token_hash = $1 AND purpose = 'email_change'
+          AND used_at IS NULL AND expires_at > now()
+        FOR UPDATE`,
+      [tokenHash]);
+    if (rows.length === 0) throw invalidLink();
+
+    const { id: tokenId, user_id: userId, new_email: newEmail } = rows[0];
     const before = await getUser(db, userId);
+
     try {
       await db.query(`UPDATE users SET email = $2, updated_at = now() WHERE id = $1`, [userId, newEmail]);
     } catch (err) {
       if (err.code === '23505') throw emailTaken();
       throw err;
     }
-    return { userId, newEmail, oldEmail: before.email, uid: before.firebase_uid };
-  });
 
-  try {
-    await identity.updateEmail(change.uid, change.newEmail);
-  } catch (err) {
-    await pool.query(`UPDATE users SET email = $2 WHERE id = $1`, [change.userId, change.oldEmail]);   // compensation
-    throw err;
-  }
+    await identity.updateEmail(before.firebase_uid, newEmail);
+
+    await db.query(`UPDATE email_tokens SET used_at = now() WHERE id = $1`, [tokenId]);
+  });
 }

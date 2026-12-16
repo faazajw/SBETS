@@ -11,6 +11,9 @@ import ConfirmEmailChange from './pages/ConfirmEmailChange.jsx';
 import AdminPlaceholder from './pages/AdminPlaceholder.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import Categories from './pages/Categories.jsx';
+import Transactions from './pages/Transactions.jsx';
+import Budget from './pages/Budget.jsx';
+import Profile from './pages/Profile.jsx';
 
 export default function App() {
   return (
@@ -26,7 +29,10 @@ export default function App() {
 
           <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>
             <Route path='/dashboard' element={<Dashboard />} />
+            <Route path='/transactions' element={<Transactions />} />
             <Route path='/categories' element={<Categories />} />
+            <Route path='/budget' element={<Budget />} />
+            <Route path='/profile' element={<Profile />} />
           </Route>
           <Route path='/admin' element={<ProtectedRoute role='admin'><AdminPlaceholder /></ProtectedRoute>} />
 
