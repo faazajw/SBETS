@@ -41,7 +41,7 @@ describe('profile (REQ-AUTH-10)', () => {
       .send({ currentPassword: 'Wrong1234', newPassword: 'NewPass123' });
     expect(wrong.status).toBe(401);
     expect(wrong.body.error.code).toBe('INVALID_CREDENTIALS');
-    expect(identity.users.get(u.uid).password).toBe(u.password);   // unchanged
+    expect(identity.users.get(u.uid).password).toBe(u.password);
   });
 
   it('A-31 changing the password revokes all sessions and queues a notification', async () => {
@@ -59,7 +59,7 @@ describe('profile (REQ-AUTH-10)', () => {
       `SELECT recipient_email FROM outbox_messages WHERE template_key = 'password_changed'`);
     expect(mail.rows).toEqual([{ recipient_email: u.email }]);
 
-    const again = await api().get('/api/v1/me').set(u.headers);   // the old session is gone
+    const again = await api().get('/api/v1/me').set(u.headers);
     expect(again.status).toBe(401);
   });
 
@@ -69,10 +69,10 @@ describe('profile (REQ-AUTH-10)', () => {
       .send({ newEmail: 'new@example.test', currentPassword: u.password });
     expect(res.status).toBe(200);
 
-    expect(await emailOf(u.id)).toBe(u.email);   // not changed yet
+    expect(await emailOf(u.id)).toBe(u.email);
     const mail = await pool.query(
       `SELECT recipient_email FROM outbox_messages WHERE template_key = 'email_change'`);
-    expect(mail.rows).toEqual([{ recipient_email: 'new@example.test' }]);   // sent to the NEW address
+    expect(mail.rows).toEqual([{ recipient_email: 'new@example.test' }]);
 
     const confirm = await api().post('/api/v1/me/email/confirm')
       .send({ token: await latestLinkToken('email_change') });
@@ -96,5 +96,23 @@ describe('profile (REQ-AUTH-10)', () => {
       .send({ newEmail: 'new@example.test', currentPassword: 'Wrong1234' });
     expect(res.status).toBe(401);
     expect(await emailOf(u.id)).toBe(u.email);
+  });
+
+  it('A-32 keeps the token and the old email when the identity provider rejects the new email', async () => {
+    const u = await makeAuthedUser();
+    await api().post('/api/v1/me/email').set(u.headers)
+      .send({ newEmail: 'new@example.test', currentPassword: u.password });
+    const token = await latestLinkToken('email_change');
+
+    const original = identity.updateEmail;
+    identity.updateEmail = async () => {
+      throw Object.assign(new Error('exists'), { code: 'auth/email-already-exists' });
+    };
+    const res = await api().post('/api/v1/me/email/confirm').send({ token });
+    identity.updateEmail = original;
+
+    expect(res.status).toBe(409);
+    expect(await emailOf(u.id)).toBe(u.email);
+    expect((await api().post('/api/v1/me/email/confirm').send({ token })).status).toBe(200);
   });
 });

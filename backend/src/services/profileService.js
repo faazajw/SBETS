@@ -102,7 +102,12 @@ export async function confirmEmailChange({ pool, identity }, { token } = {}) {
       throw err;
     }
 
-    await identity.updateEmail(before.firebase_uid, newEmail);
+    try {
+      await identity.updateEmail(before.firebase_uid, newEmail);
+    } catch (err) {
+      if (err.code === 'auth/email-already-exists') throw emailTaken();
+      throw err;
+    }
 
     await db.query(`UPDATE email_tokens SET used_at = now() WHERE id = $1`, [tokenId]);
   });
