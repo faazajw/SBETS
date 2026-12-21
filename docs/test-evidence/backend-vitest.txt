@@ -1,135 +1,135 @@
-﻿
- RUN  v5.1.2 D:/SBETS/backend
+﻿ RUN  v5.1.2 D:/SBETS/backend
 
- ✓ tests/transactions.create.test.js > POST /transactions (REQ-TRX-01 to 05) > T-01 records an income transaction 576ms
- ✓ tests/transactions.create.test.js > POST /transactions (REQ-TRX-01 to 05) > T-02 records an expense transaction 56ms
- ✓ tests/transactions.create.test.js > POST /transactions (REQ-TRX-01 to 05) > T-03 reports every missing required field 43ms
- ✓ tests/transactions.create.test.js > POST /transactions (REQ-TRX-01 to 05) > T-04 rejects the amount 0 38ms
- ✓ tests/transactions.create.test.js > POST /transactions (REQ-TRX-01 to 05) > T-04 rejects the amount -5 45ms
- ✓ tests/transactions.create.test.js > POST /transactions (REQ-TRX-01 to 05) > T-04 rejects the amount abc 37ms
- ✓ tests/transactions.create.test.js > POST /transactions (REQ-TRX-01 to 05) > T-04 rejects the amount 12.345 45ms
- ✓ tests/transactions.create.test.js > POST /transactions (REQ-TRX-01 to 05) > T-05 accepts the boundary amount 0.01 50ms
- ✓ tests/transactions.create.test.js > POST /transactions (REQ-TRX-01 to 05) > T-05 accepts the boundary amount 999999999999.99 52ms
- ✓ tests/transactions.create.test.js > POST /transactions (REQ-TRX-01 to 05) > T-06 uses today in the time zone of the user when no date is sent 50ms
- ✓ tests/transactions.create.test.js > POST /transactions (REQ-TRX-01 to 05) > T-07 accepts yesterday and today but rejects tomorrow 101ms
- ✓ tests/transactions.create.test.js > POST /transactions (REQ-TRX-01 to 05) > T-09 rejects the date 2026-02-30 36ms
- ✓ tests/transactions.create.test.js > POST /transactions (REQ-TRX-01 to 05) > T-09 rejects the date 12-05-2026 35ms
- ✓ tests/transactions.create.test.js > POST /transactions (REQ-TRX-01 to 05) > T-10 rejects a category of another user, an unknown category and a type mismatch 100ms
- ✓ tests/transactions.create.test.js > POST /transactions (REQ-TRX-01 to 05) > T-10 only accepts the payment methods the database allows 75ms
- ✓ tests/transactions.create.test.js > POST /transactions (REQ-TRX-01 to 05) > T-11 returns the updated balance in the response 74ms
- ✓ tests/transactions.create.test.js > POST /transactions (REQ-TRX-01 to 05) > T-11 responds in under 2 seconds with 5,000 existing transactions 694ms
- ✓ tests/budgets.test.js > budgets (REQ-BUD-01 to 09) > B-01 creates a budget, and a second PUT for the same month replaces it 671ms
- ✓ tests/budgets.test.js > budgets (REQ-BUD-01 to 09) > B-02 rejects an invalid total amount 112ms
- ✓ tests/budgets.test.js > budgets (REQ-BUD-01 to 09) > B-03 saves limits for expense categories 54ms
- ✓ tests/budgets.test.js > budgets (REQ-BUD-01 to 09) > B-03 rejects an income category, a category of another user, and duplicates 130ms
- ✓ tests/budgets.test.js > budgets (REQ-BUD-01 to 09) > B-04 warns, but still saves, when the limits add up to more than the total 116ms
- ✓ tests/budgets.test.js > budgets (REQ-BUD-01 to 09) > B-05 past months are read-only for PUT and DELETE, but can still be read 91ms
- ✓ tests/budgets.test.js > budgets (REQ-BUD-01 to 09) > B-05 the current and the next month can be changed 61ms
- ✓ tests/budgets.test.js > budgets (REQ-BUD-01 to 09) > B-05 a month in the wrong format is rejected 46ms
- ✓ tests/budgets.test.js > budgets (REQ-BUD-01 to 09) > B-06 deletes a budget together with its limits 97ms
- ✓ tests/budgets.test.js > budgets (REQ-BUD-01 to 09) > B-07 copies the total and the limits of the previous month 46ms
- ✓ tests/budgets.test.js > budgets (REQ-BUD-01 to 09) > B-07 gives 404 when the previous month has no budget and 422 for a past target 53ms
- ✓ tests/budgets.test.js > budgets (REQ-BUD-01 to 09) > B-07 overwrites a budget that already exists in the target month 72ms
- ✓ tests/budgets.test.js > budgets (REQ-BUD-01 to 09) > B-08 computes spent, remaining and percent for the total and per category 64ms
- ✓ tests/budgets.test.js > budgets (REQ-BUD-01 to 09) > B-09 ignores income, other months and other users 74ms
- ✓ tests/budgets.live.test.js > the budget follows the transactions (REQ-BUD-07 and 08) > B-11 updates after a transaction is created, edited and deleted 859ms
- ✓ tests/budgets.live.test.js > the budget follows the transactions (REQ-BUD-07 and 08) > B-11 responds in under 2 seconds with 5,000 existing transactions 1221ms
- ✓ tests/budgets.live.test.js > the budget follows the transactions (REQ-BUD-07 and 08) > B-12 still saves a transaction that exceeds the budget, and shows by how much 130ms
- ✓ tests/transactions.modify.test.js > GET, PATCH and DELETE /transactions/:id (REQ-TRX-08 to 10) > T-17 edits amount, notes and category, and recalculates the balance 406ms
- ✓ tests/transactions.modify.test.js > GET, PATCH and DELETE /transactions/:id (REQ-TRX-08 to 10) > T-18 rejects invalid changes and keeps the old data 140ms
- ✓ tests/transactions.modify.test.js > GET, PATCH and DELETE /transactions/:id (REQ-TRX-08 to 10) > T-19 deletes a transaction and recalculates the balance 211ms
- ✓ tests/transactions.modify.test.js > GET, PATCH and DELETE /transactions/:id (REQ-TRX-08 to 10) > T-20 a transaction of another user looks exactly like one that does not exist 236ms
- ✓ tests/transactions.modify.test.js > GET, PATCH and DELETE /transactions/:id (REQ-TRX-08 to 10) > T-21 an id that is not a uuid gives 404, not 500 66ms
- ✓ tests/transactions.list.test.js > GET /transactions (REQ-TRX-06 and 07) > T-12 pages of 20, newest date first 493ms
- ✓ tests/transactions.list.test.js > GET /transactions (REQ-TRX-06 and 07) > T-13 only returns the transactions of the logged-in user 98ms
- ✓ tests/transactions.list.test.js > GET /transactions (REQ-TRX-06 and 07) > T-14 searches notes and source without caring about case 147ms
- ✓ tests/transactions.list.test.js > GET /transactions (REQ-TRX-06 and 07) > T-14 treats % and _ as plain text 65ms
- ✓ tests/transactions.list.test.js > GET /transactions (REQ-TRX-06 and 07) > T-15 filters by category, type, date range, amount range and combinations 134ms
- ✓ tests/transactions.list.test.js > GET /transactions (REQ-TRX-06 and 07) > T-15 rejects invalid filters 78ms
- ✓ tests/transactions.list.test.js > GET /transactions (REQ-TRX-06 and 07) > T-16 count and totals cover the whole result, not only the current page 46ms
- ✓ tests/categories.test.js > categories > C-01: new user sees 14 default categories 418ms
- ✓ tests/categories.test.js > categories > C-02: create custom category appears only for its owner 141ms
- ✓ tests/categories.test.js > categories > C-03: duplicate name (case-insensitive) rejected 117ms
- ✓ tests/categories.test.js > categories > C-04: two users may use the same name 66ms
- ✓ tests/categories.test.js > categories > C-05: invalid name or type rejected 71ms
- ✓ tests/categories.test.js > categories > C-06: rename own custom category 56ms
- ✓ tests/categories.test.js > categories > C-07: default categories cannot be changed or deleted 56ms
- ✓ tests/categories.test.js > categories > C-08: another user's category or non-uuid -> 404 90ms
- ✓ tests/categories.test.js > categories > C-09: delete unused custom category 59ms
- ✓ tests/categories.test.js > categories > C-10: delete used category without replacement -> 422 59ms
- ✓ tests/categories.test.js > categories > C-11: delete used category with replacement moves transactions 63ms
- ✓ tests/categories.test.js > categories > C-12: invalid replacement -> 400, nothing changes 135ms
- ✓ tests/auth.login.test.js > POST /auth/login (REQ-AUTH-06 and 08) > A-14 logs in with correct credentials and returns a custom token 411ms
- ✓ tests/auth.login.test.js > POST /auth/login (REQ-AUTH-06 and 08) > A-15 rejects a wrong password and increases the failed login counter 42ms
- ✓ tests/auth.login.test.js > POST /auth/login (REQ-AUTH-06 and 08) > A-16 returns the same 401 body for an unknown email (no account enumeration) 61ms
- ✓ tests/auth.login.test.js > POST /auth/login (REQ-AUTH-06 and 08) > A-17 rejects a correct password when the email is not verified yet 33ms
- ✓ tests/auth.login.test.js > POST /auth/login (REQ-AUTH-06 and 08) > A-21 locks the account after 5 consecutive failures 143ms
- ✓ tests/auth.login.test.js > POST /auth/login (REQ-AUTH-06 and 08) > A-22 unlocks once locked_until has passed 171ms
- ✓ tests/auth.login.test.js > POST /auth/login (REQ-AUTH-06 and 08) > A-23 a successful login resets the failed counter (only consecutive failures count) 107ms
- ✓ tests/reports.summary.test.js > GET /reports/summary (REQ-CAT-05) > S-01 totals the expenses per category, largest first 432ms
- ✓ tests/reports.summary.test.js > GET /reports/summary (REQ-CAT-05) > S-02 percent is the share of the total expenses; income, other periods and other users are left out 71ms
- ✓ tests/reports.summary.test.js > GET /reports/summary (REQ-CAT-05) > S-03 returns zero totals and an empty list when there are no expenses 42ms
- ✓ tests/reports.summary.test.js > GET /reports/summary (REQ-CAT-05) > S-03 rejects an invalid or reversed period 61ms
- ✓ tests/auth.verify.test.js > email verification > A-09 a valid token activates the account 465ms
- ✓ tests/auth.verify.test.js > email verification > A-10 an expired token is rejected and the account stays pending 71ms
- ✓ tests/auth.verify.test.js > email verification > A-11 a token cannot be used twice 87ms
- ✓ tests/auth.verify.test.js > email verification > A-12 resend invalidates the old token and sends a new one 124ms
- ✓ tests/auth.verify.test.js > email verification > A-13 resend for an unknown email responds the same and sends nothing 65ms
- ✓ tests/dashboard.test.js > GET /dashboard (REQ-TRX-05) > D-01 shows the balance and the 5 newest transactions of the user only 774ms
- ✓ tests/dashboard.test.js > GET /dashboard (REQ-TRX-05) > D-01 the budget is null until one is set for the month 165ms
- ✓ tests/dashboard.test.js > GET /dashboard (REQ-TRX-05) > D-01 rejects a month in the wrong format 51ms
- ✓ tests/auth.password-reset.test.js > forgot and reset password (REQ-AUTH-09) > A-25 responds the same for known and unknown emails and queues one email 360ms
- ✓ tests/auth.password-reset.test.js > forgot and reset password (REQ-AUTH-09) > A-25 the reset token is valid for 30 minutes 45ms
- ✓ tests/auth.password-reset.test.js > forgot and reset password (REQ-AUTH-09) > A-26 a valid token changes the password, revokes sessions and clears the lock 134ms
- ✓ tests/auth.password-reset.test.js > forgot and reset password (REQ-AUTH-09) > A-27 rejects an expired token and a token that was already used 133ms
- ✓ tests/auth.password-reset.test.js > forgot and reset password (REQ-AUTH-09) > A-28 a weak new password is rejected and the token stays usable 78ms
- ✓ tests/auth.profile.test.js > profile (REQ-AUTH-10) > A-29 updates name, time zone and currency 625ms
- ✓ tests/auth.profile.test.js > profile (REQ-AUTH-10) > A-30 rejects an invalid time zone or currency and changes nothing 74ms
- ✓ tests/auth.profile.test.js > profile (REQ-AUTH-10) > A-31 rejects a weak new password (400) and a wrong current password (401) 73ms
- ✓ tests/auth.profile.test.js > profile (REQ-AUTH-10) > A-31 changing the password revokes all sessions and queues a notification 94ms
- ✓ tests/auth.profile.test.js > profile (REQ-AUTH-10) > A-32 changing the email takes effect only after the new address is confirmed 77ms
- ✓ tests/auth.profile.test.js > profile (REQ-AUTH-10) > A-32 rejects an email that already belongs to another account 48ms
- ✓ tests/auth.profile.test.js > profile (REQ-AUTH-10) > A-32 rejects an email change when the current password is wrong 40ms
- ✓ tests/auth.session.test.js > sessions, /me and logout (REQ-AUTH-06, 07, 12) > A-18 creates a session for a valid token and returns the profile with the role 384ms
- ✓ tests/auth.session.test.js > sessions, /me and logout (REQ-AUTH-06, 07, 12) > A-18 refuses to create a session for an unverified account 32ms
- ✓ tests/auth.session.test.js > sessions, /me and logout (REQ-AUTH-06, 07, 12) > A-18 GET /me returns the profile of the logged-in user 40ms
- ✓ tests/auth.session.test.js > sessions, /me and logout (REQ-AUTH-06, 07, 12) > A-19 rejects requests without a token or with a broken token 37ms
- ✓ tests/auth.session.test.js > sessions, /me and logout (REQ-AUTH-06, 07, 12) > A-20 ends the session after 31 minutes of inactivity 34ms
- ✓ tests/auth.session.test.js > sessions, /me and logout (REQ-AUTH-06, 07, 12) > A-20 keeps the session alive at 29 minutes and refreshes the activity time 39ms
- ✓ tests/auth.session.test.js > sessions, /me and logout (REQ-AUTH-06, 07, 12) > A-35 logout revokes the session and the same token stops working 55ms
- ✓ tests/auth.register.test.js > POST /auth/register > A-01 registers a valid user as pending_verification 402ms
- ✓ tests/auth.register.test.js > POST /auth/register > A-02 rejects a malformed email 29ms
- ✓ tests/auth.register.test.js > POST /auth/register > A-03a rejects an email already known to the identity provider 44ms
- ✓ tests/auth.register.test.js > POST /auth/register > A-03b rejects an email that differs only by case and leaves no orphan identity user 61ms
- ✓ tests/auth.register.test.js > POST /auth/register > A-04 only 7 characters is rejected 26ms
- ✓ tests/auth.register.test.js > POST /auth/register > A-05a no uppercase letter is rejected 19ms
- ✓ tests/auth.register.test.js > POST /auth/register > A-05b no lowercase letter is rejected 23ms
- ✓ tests/auth.register.test.js > POST /auth/register > A-05c no digit is rejected 27ms
- ✓ tests/auth.register.test.js > POST /auth/register > A-06 accepts a password of exactly 8 characters 27ms
- ✓ tests/auth.register.test.js > POST /auth/register > A-07 never stores or returns the password 64ms
- ✓ tests/auth.delete-account.test.js > delete account (REQ-AUTH-11) > A-33 a wrong password is rejected and all data is kept 402ms
- ✓ tests/auth.delete-account.test.js > delete account (REQ-AUTH-11) > A-33 explicit confirmation is required 40ms
- ✓ tests/auth.delete-account.test.js > delete account (REQ-AUTH-11) > A-34 deletes the account and all associated data 91ms
- ✓ tests/auth.ratelimit.test.js > rate limiting on /auth (SDD) > A-24 returns 429 RATE_LIMITED after too many requests 332ms
- ✓ tests/health.test.js > health > returns ok and can reach the database 249ms
- ✓ tests/outbox.test.js > A-08 Outbox Worker > should send email, mark as sent, and clear recipient_email 358ms
- ✓ tests/protected.test.js > get /api/v1/me without a token returns 401 67ms
- ✓ tests/protected.test.js > get /api/v1/categories without a token returns 401 16ms
- ✓ tests/protected.test.js > get /api/v1/transactions without a token returns 401 15ms
- ✓ tests/protected.test.js > get /api/v1/dashboard without a token returns 401 16ms
- ✓ tests/protected.test.js > get /api/v1/budgets/2026-12 without a token returns 401 16ms
- ✓ tests/protected.test.js > get /api/v1/reports/summary without a token returns 401 14ms
- ✓ tests/protected.test.js > post /api/v1/auth/logout without a token returns 401 15ms
- ✓ tests/validation.test.js > validation helpers > T-08 todayIn follows the time zone of the user 46ms
- ✓ tests/validation.test.js > validation helpers > T-05 accepts the amount 0.01 1ms
+ ✓ tests/transactions.create.test.js > POST /transactions (REQ-TRX-01 to 05) > T-01 records an income transaction 274ms
+ ✓ tests/transactions.create.test.js > POST /transactions (REQ-TRX-01 to 05) > T-02 records an expense transaction 30ms
+ ✓ tests/transactions.create.test.js > POST /transactions (REQ-TRX-01 to 05) > T-03 reports every missing required field 24ms
+ ✓ tests/transactions.create.test.js > POST /transactions (REQ-TRX-01 to 05) > T-04 rejects the amount 0 23ms
+ ✓ tests/transactions.create.test.js > POST /transactions (REQ-TRX-01 to 05) > T-04 rejects the amount -5 25ms
+ ✓ tests/transactions.create.test.js > POST /transactions (REQ-TRX-01 to 05) > T-04 rejects the amount abc 42ms
+ ✓ tests/transactions.create.test.js > POST /transactions (REQ-TRX-01 to 05) > T-04 rejects the amount 12.345 32ms
+ ✓ tests/transactions.create.test.js > POST /transactions (REQ-TRX-01 to 05) > T-05 accepts the boundary amount 0.01 29ms
+ ✓ tests/transactions.create.test.js > POST /transactions (REQ-TRX-01 to 05) > T-05 accepts the boundary amount 999999999999.99 29ms
+ ✓ tests/transactions.create.test.js > POST /transactions (REQ-TRX-01 to 05) > T-06 uses today in the time zone of the user when no date is sent 29ms
+ ✓ tests/transactions.create.test.js > POST /transactions (REQ-TRX-01 to 05) > T-07 accepts yesterday and today but rejects tomorrow 61ms
+ ✓ tests/transactions.create.test.js > POST /transactions (REQ-TRX-01 to 05) > T-09 rejects the date 2026-02-30 22ms
+ ✓ tests/transactions.create.test.js > POST /transactions (REQ-TRX-01 to 05) > T-09 rejects the date 12-05-2026 27ms
+ ✓ tests/transactions.create.test.js > POST /transactions (REQ-TRX-01 to 05) > T-10 rejects a category of another user, an unknown category and a type mismatch 59ms
+ ✓ tests/transactions.create.test.js > POST /transactions (REQ-TRX-01 to 05) > T-10 only accepts the payment methods the database allows 51ms
+ ✓ tests/transactions.create.test.js > POST /transactions (REQ-TRX-01 to 05) > T-11 returns the updated balance in the response 44ms
+ ✓ tests/transactions.create.test.js > POST /transactions (REQ-TRX-01 to 05) > T-11 responds in under 2 seconds with 5,000 existing transactions 434ms
+ ✓ tests/budgets.test.js > budgets (REQ-BUD-01 to 09) > B-01 creates a budget, and a second PUT for the same month replaces it 302ms
+ ✓ tests/budgets.test.js > budgets (REQ-BUD-01 to 09) > B-02 rejects an invalid total amount 71ms
+ ✓ tests/budgets.test.js > budgets (REQ-BUD-01 to 09) > B-03 saves limits for expense categories 43ms
+ ✓ tests/budgets.test.js > budgets (REQ-BUD-01 to 09) > B-03 rejects an income category, a category of another user, and duplicates 63ms
+ ✓ tests/budgets.test.js > budgets (REQ-BUD-01 to 09) > B-04 warns, but still saves, when the limits add up to more than the total 31ms
+ ✓ tests/budgets.test.js > budgets (REQ-BUD-01 to 09) > B-05 past months are read-only for PUT and DELETE, but can still be read 42ms
+ ✓ tests/budgets.test.js > budgets (REQ-BUD-01 to 09) > B-05 the current and the next month can be changed 39ms
+ ✓ tests/budgets.test.js > budgets (REQ-BUD-01 to 09) > B-05 a month in the wrong format is rejected 26ms
+ ✓ tests/budgets.test.js > budgets (REQ-BUD-01 to 09) > B-06 deletes a budget together with its limits 61ms
+ ✓ tests/budgets.test.js > budgets (REQ-BUD-01 to 09) > B-07 copies the total and the limits of the previous month 25ms
+ ✓ tests/budgets.test.js > budgets (REQ-BUD-01 to 09) > B-07 gives 404 when the previous month has no budget and 422 for a past target 25ms
+ ✓ tests/budgets.test.js > budgets (REQ-BUD-01 to 09) > B-07 overwrites a budget that already exists in the target month 34ms
+ ✓ tests/budgets.test.js > budgets (REQ-BUD-01 to 09) > B-08 computes spent, remaining and percent for the total and per category 38ms
+ ✓ tests/budgets.test.js > budgets (REQ-BUD-01 to 09) > B-09 ignores income, other months and other users 42ms
+ ✓ tests/categories.test.js > categories > C-01: new user sees 14 default categories 237ms
+ ✓ tests/categories.test.js > categories > C-02: create custom category appears only for its owner 72ms
+ ✓ tests/categories.test.js > categories > C-03: duplicate name (case-insensitive) rejected 75ms
+ ✓ tests/categories.test.js > categories > C-04: two users may use the same name 36ms
+ ✓ tests/categories.test.js > categories > C-05: invalid name or type rejected 42ms
+ ✓ tests/categories.test.js > categories > C-06: rename own custom category 37ms
+ ✓ tests/categories.test.js > categories > C-07: default categories cannot be changed or deleted 34ms
+ ✓ tests/categories.test.js > categories > C-08: another user's category or non-uuid -> 404 50ms
+ ✓ tests/categories.test.js > categories > C-09: delete unused custom category 37ms
+ ✓ tests/categories.test.js > categories > C-10: delete used category without replacement -> 422 31ms
+ ✓ tests/categories.test.js > categories > C-11: delete used category with replacement moves transactions 38ms
+ ✓ tests/categories.test.js > categories > C-12: invalid replacement -> 400, nothing changes 90ms
+ ✓ tests/auth.register.test.js > POST /auth/register > A-01 registers a valid user as pending_verification 253ms
+ ✓ tests/auth.register.test.js > POST /auth/register > A-02 rejects a malformed email 17ms
+ ✓ tests/auth.register.test.js > POST /auth/register > A-03a rejects an email already known to the identity provider 27ms
+ ✓ tests/auth.register.test.js > POST /auth/register > A-03b rejects an email that differs only by case and leaves no orphan identity user 31ms
+ ✓ tests/auth.register.test.js > POST /auth/register > A-04 only 7 characters is rejected 13ms
+ ✓ tests/auth.register.test.js > POST /auth/register > A-05a no uppercase letter is rejected 9ms
+ ✓ tests/auth.register.test.js > POST /auth/register > A-05b no lowercase letter is rejected 12ms
+ ✓ tests/auth.register.test.js > POST /auth/register > A-05c no digit is rejected 11ms
+ ✓ tests/auth.register.test.js > POST /auth/register > A-06 accepts a password of exactly 8 characters 16ms
+ ✓ tests/auth.register.test.js > POST /auth/register > A-07 never stores or returns the password 37ms
+ ✓ tests/auth.profile.test.js > profile (REQ-AUTH-10) > A-29 updates name, time zone and currency 250ms
+ ✓ tests/auth.profile.test.js > profile (REQ-AUTH-10) > A-30 rejects an invalid time zone or currency and changes nothing 40ms
+ ✓ tests/auth.profile.test.js > profile (REQ-AUTH-10) > A-31 rejects a weak new password (400) and a wrong current password (401) 31ms
+ ✓ tests/auth.profile.test.js > profile (REQ-AUTH-10) > A-31 changing the password revokes all sessions and queues a notification 36ms
+ ✓ tests/auth.profile.test.js > profile (REQ-AUTH-10) > A-32 changing the email takes effect only after the new address is confirmed 40ms
+ ✓ tests/auth.profile.test.js > profile (REQ-AUTH-10) > A-32 rejects an email that already belongs to another account 22ms
+ ✓ tests/auth.profile.test.js > profile (REQ-AUTH-10) > A-32 rejects an email change when the current password is wrong 17ms
+ ✓ tests/auth.profile.test.js > profile (REQ-AUTH-10) > A-32 keeps the token and the old email when the identity provider rejects the new email 41ms
+ ✓ tests/auth.login.test.js > POST /auth/login (REQ-AUTH-06 and 08) > A-14 logs in with correct credentials and returns a custom token 258ms
+ ✓ tests/auth.login.test.js > POST /auth/login (REQ-AUTH-06 and 08) > A-15 rejects a wrong password and increases the failed login counter 29ms
+ ✓ tests/auth.login.test.js > POST /auth/login (REQ-AUTH-06 and 08) > A-16 returns the same 401 body for an unknown email (no account enumeration) 28ms
+ ✓ tests/auth.login.test.js > POST /auth/login (REQ-AUTH-06 and 08) > A-17 rejects a correct password when the email is not verified yet 17ms
+ ✓ tests/auth.login.test.js > POST /auth/login (REQ-AUTH-06 and 08) > A-21 locks the account after 5 consecutive failures 74ms
+ ✓ tests/auth.login.test.js > POST /auth/login (REQ-AUTH-06 and 08) > A-22 unlocks once locked_until has passed 96ms
+ ✓ tests/auth.login.test.js > POST /auth/login (REQ-AUTH-06 and 08) > A-23 a successful login resets the failed counter (only consecutive failures count) 89ms
+ ✓ tests/auth.session.test.js > sessions, /me and logout (REQ-AUTH-06, 07, 12) > A-18 creates a session for a valid token and returns the profile with the role 237ms
+ ✓ tests/auth.session.test.js > sessions, /me and logout (REQ-AUTH-06, 07, 12) > A-18 refuses to create a session for an unverified account 19ms
+ ✓ tests/auth.session.test.js > sessions, /me and logout (REQ-AUTH-06, 07, 12) > A-18 GET /me returns the profile of the logged-in user 22ms
+ ✓ tests/auth.session.test.js > sessions, /me and logout (REQ-AUTH-06, 07, 12) > A-19 rejects requests without a token or with a broken token 20ms
+ ✓ tests/auth.session.test.js > sessions, /me and logout (REQ-AUTH-06, 07, 12) > A-20 ends the session after 31 minutes of inactivity 18ms
+ ✓ tests/auth.session.test.js > sessions, /me and logout (REQ-AUTH-06, 07, 12) > A-20 keeps the session alive at 29 minutes and refreshes the activity time 27ms
+ ✓ tests/auth.session.test.js > sessions, /me and logout (REQ-AUTH-06, 07, 12) > A-35 logout revokes the session and the same token stops working 37ms
+ ✓ tests/transactions.modify.test.js > GET, PATCH and DELETE /transactions/:id (REQ-TRX-08 to 10) > T-17 edits amount, notes and category, and recalculates the balance 290ms
+ ✓ tests/transactions.modify.test.js > GET, PATCH and DELETE /transactions/:id (REQ-TRX-08 to 10) > T-18 rejects invalid changes and keeps the old data 68ms
+ ✓ tests/transactions.modify.test.js > GET, PATCH and DELETE /transactions/:id (REQ-TRX-08 to 10) > T-19 deletes a transaction and recalculates the balance 62ms
+ ✓ tests/transactions.modify.test.js > GET, PATCH and DELETE /transactions/:id (REQ-TRX-08 to 10) > T-20 a transaction of another user looks exactly like one that does not exist 103ms
+ ✓ tests/transactions.modify.test.js > GET, PATCH and DELETE /transactions/:id (REQ-TRX-08 to 10) > T-21 an id that is not a uuid gives 404, not 500 40ms
+ ✓ tests/transactions.list.test.js > GET /transactions (REQ-TRX-06 and 07) > T-12 pages of 20, newest date first 293ms
+ ✓ tests/transactions.list.test.js > GET /transactions (REQ-TRX-06 and 07) > T-13 only returns the transactions of the logged-in user 57ms
+ ✓ tests/transactions.list.test.js > GET /transactions (REQ-TRX-06 and 07) > T-14 searches notes and source without caring about case 89ms
+ ✓ tests/transactions.list.test.js > GET /transactions (REQ-TRX-06 and 07) > T-14 treats % and _ as plain text 40ms
+ ✓ tests/transactions.list.test.js > GET /transactions (REQ-TRX-06 and 07) > T-15 filters by category, type, date range, amount range and combinations 82ms
+ ✓ tests/transactions.list.test.js > GET /transactions (REQ-TRX-06 and 07) > T-15 rejects invalid filters 48ms
+ ✓ tests/transactions.list.test.js > GET /transactions (REQ-TRX-06 and 07) > T-16 count and totals cover the whole result, not only the current page 25ms
+ ✓ tests/auth.password-reset.test.js > forgot and reset password (REQ-AUTH-09) > A-25 responds the same for known and unknown emails and queues one email 253ms
+ ✓ tests/auth.password-reset.test.js > forgot and reset password (REQ-AUTH-09) > A-25 the reset token is valid for 30 minutes 31ms
+ ✓ tests/auth.password-reset.test.js > forgot and reset password (REQ-AUTH-09) > A-26 a valid token changes the password, revokes sessions and clears the lock 67ms
+ ✓ tests/auth.password-reset.test.js > forgot and reset password (REQ-AUTH-09) > A-27 rejects an expired token and a token that was already used 75ms
+ ✓ tests/auth.password-reset.test.js > forgot and reset password (REQ-AUTH-09) > A-28 a weak new password is rejected and the token stays usable 92ms
+ ✓ tests/auth.verify.test.js > email verification > A-09 a valid token activates the account 378ms
+ ✓ tests/auth.verify.test.js > email verification > A-10 an expired token is rejected and the account stays pending 39ms
+ ✓ tests/auth.verify.test.js > email verification > A-11 a token cannot be used twice 46ms
+ ✓ tests/auth.verify.test.js > email verification > A-12 resend invalidates the old token and sends a new one 56ms
+ ✓ tests/auth.verify.test.js > email verification > A-13 resend for an unknown email responds the same and sends nothing 51ms
+ ✓ tests/reports.summary.test.js > GET /reports/summary (REQ-CAT-05) > S-01 totals the expenses per category, largest first 272ms
+ ✓ tests/reports.summary.test.js > GET /reports/summary (REQ-CAT-05) > S-02 percent is the share of the total expenses; income, other periods and other users are left out 47ms
+ ✓ tests/reports.summary.test.js > GET /reports/summary (REQ-CAT-05) > S-03 returns zero totals and an empty list when there are no expenses 22ms
+ ✓ tests/reports.summary.test.js > GET /reports/summary (REQ-CAT-05) > S-03 rejects an invalid or reversed period 33ms
+ ✓ tests/budgets.live.test.js > the budget follows the transactions (REQ-BUD-07 and 08) > B-11 updates after a transaction is created, edited and deleted 360ms
+ ✓ tests/budgets.live.test.js > the budget follows the transactions (REQ-BUD-07 and 08) > B-11 responds in under 2 seconds with 5,000 existing transactions 362ms
+ ✓ tests/budgets.live.test.js > the budget follows the transactions (REQ-BUD-07 and 08) > B-12 still saves a transaction that exceeds the budget, and shows by how much 64ms
+ ✓ tests/auth.delete-account.test.js > delete account (REQ-AUTH-11) > A-33 a wrong password is rejected and all data is kept 225ms
+ ✓ tests/auth.delete-account.test.js > delete account (REQ-AUTH-11) > A-33 explicit confirmation is required 31ms
+ ✓ tests/auth.delete-account.test.js > delete account (REQ-AUTH-11) > A-34 deletes the account and all associated data 53ms
+ ✓ tests/dashboard.test.js > GET /dashboard (REQ-TRX-05) > D-01 shows the balance and the 5 newest transactions of the user only 407ms
+ ✓ tests/dashboard.test.js > GET /dashboard (REQ-TRX-05) > D-01 the budget is null until one is set for the month 95ms
+ ✓ tests/dashboard.test.js > GET /dashboard (REQ-TRX-05) > D-01 rejects a month in the wrong format 22ms
+ ✓ tests/outbox.test.js > A-08 Outbox Worker > should send email, mark as sent, and clear recipient_email 226ms
+ ✓ tests/auth.ratelimit.test.js > rate limiting on /auth (SDD) > A-24 returns 429 RATE_LIMITED after too many requests 259ms
+ ✓ tests/health.test.js > health > returns ok and can reach the database 195ms
+ ✓ tests/protected.test.js > get /api/v1/me without a token returns 401 51ms
+ ✓ tests/protected.test.js > get /api/v1/categories without a token returns 401 14ms
+ ✓ tests/protected.test.js > get /api/v1/transactions without a token returns 401 16ms
+ ✓ tests/protected.test.js > get /api/v1/dashboard without a token returns 401 11ms
+ ✓ tests/protected.test.js > get /api/v1/budgets/2026-12 without a token returns 401 14ms
+ ✓ tests/protected.test.js > get /api/v1/reports/summary without a token returns 401 15ms
+ ✓ tests/protected.test.js > post /api/v1/auth/logout without a token returns 401 17ms
+ ✓ tests/validation.test.js > validation helpers > T-08 todayIn follows the time zone of the user 31ms
+ ✓ tests/validation.test.js > validation helpers > T-05 accepts the amount 0.01 0ms
  ✓ tests/validation.test.js > validation helpers > T-05 accepts the amount 1 0ms
  ✓ tests/validation.test.js > validation helpers > T-05 accepts the amount 45000.50 0ms
  ✓ tests/validation.test.js > validation helpers > T-05 accepts the amount 999999999999.99 0ms
  ✓ tests/validation.test.js > validation helpers > T-04 rejects the amount 0 0ms
  ✓ tests/validation.test.js > validation helpers > T-04 rejects the amount 0.00 0ms
- ✓ tests/validation.test.js > validation helpers > T-04 rejects the amount -5 1ms
- ✓ tests/validation.test.js > validation helpers > T-04 rejects the amount abc 1ms
- ✓ tests/validation.test.js > validation helpers > T-04 rejects the amount 12.345 2ms
+ ✓ tests/validation.test.js > validation helpers > T-04 rejects the amount -5 0ms
+ ✓ tests/validation.test.js > validation helpers > T-04 rejects the amount abc 0ms
+ ✓ tests/validation.test.js > validation helpers > T-04 rejects the amount 12.345 1ms
  ✓ tests/validation.test.js > validation helpers > T-04 rejects the amount  0ms
  ✓ tests/validation.test.js > validation helpers > T-04 rejects the amount 1000000000000 0ms
  ✓ tests/validation.test.js > validation helpers > T-04 rejects the amount  5 0ms
@@ -141,21 +141,20 @@
  ✓ tests/validation.test.js > validation helpers > T-09 rejects the date tomorrow 0ms
  ✓ tests/validation.test.js > validation helpers > T-09 rejects the date  0ms
  ✓ tests/validation.test.js > validation helpers > T-09 accepts real dates, including a leap day 0ms
- ✓ tests/budgetStatus.test.js > budgetStatus (REQ-BUD-05, 06, 08) > B-10 spending 79.99 of 100.00 is green 8ms
- ✓ tests/budgetStatus.test.js > budgetStatus (REQ-BUD-05, 06, 08) > B-10 spending 80.00 of 100.00 is yellow 1ms
- ✓ tests/budgetStatus.test.js > budgetStatus (REQ-BUD-05, 06, 08) > B-10 spending 99.99 of 100.00 is yellow 1ms
+ ✓ tests/budgetStatus.test.js > budgetStatus (REQ-BUD-05, 06, 08) > B-10 spending 79.99 of 100.00 is green 3ms
+ ✓ tests/budgetStatus.test.js > budgetStatus (REQ-BUD-05, 06, 08) > B-10 spending 80.00 of 100.00 is yellow 0ms
+ ✓ tests/budgetStatus.test.js > budgetStatus (REQ-BUD-05, 06, 08) > B-10 spending 99.99 of 100.00 is yellow 0ms
  ✓ tests/budgetStatus.test.js > budgetStatus (REQ-BUD-05, 06, 08) > B-10 spending 100.00 of 100.00 is red 1ms
  ✓ tests/budgetStatus.test.js > budgetStatus (REQ-BUD-05, 06, 08) > B-10 spending 150.00 of 100.00 is red 1ms
  ✓ tests/budgetStatus.test.js > budgetStatus (REQ-BUD-05, 06, 08) > B-10 does not round 99.995 up to red, and shows the percentage rounded down 1ms
  ✓ tests/budgetStatus.test.js > budgetStatus (REQ-BUD-05, 06, 08) > B-10 every band has a text label, so color is never the only signal 1ms
- ✓ tests/budgetStatus.test.js > budgetStatus (REQ-BUD-05, 06, 08) > B-08 computes spent, remaining and percent 4ms
+ ✓ tests/budgetStatus.test.js > budgetStatus (REQ-BUD-05, 06, 08) > B-08 computes spent, remaining and percent 3ms
  ✓ tests/budgetStatus.test.js > budgetStatus (REQ-BUD-05, 06, 08) > B-12 reports how far the budget is exceeded 1ms
 
  Test Files  21 passed (21)
-      Tests  149 passed (149)
-   Start at  15:03:12
-   Duration  42.46s (tests 54%, import 41%, transform 4%, worker 1%)
+      Tests  150 passed (150)
+   Start at  17:04:56
+   Duration  25.18s (tests 54%, import 44%, transform 1%, worker 1%)
 
-    Isolate  21 workers spawned · ~428ms startup each (spawn + environment, per file)
-             at least ~8.56s faster with isolate: false — reuses workers across files instead of one per file
-
+    Isolate  21 workers spawned · ~285ms startup each (spawn + environment, per file)
+             at least ~5.70s faster with isolate: false — reuses workers across files instead of one per file

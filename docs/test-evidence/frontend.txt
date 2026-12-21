@@ -1,0 +1,9 @@
+RUN  v5.1.2 D:/SBETS/frontend
+
+ ✓ src/components/TransactionRow.test.jsx (1 test) 441ms
+   ✓ T-23 asks for confirmation before deleting 439ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  17:11:06
+   Duration  2.66s (environment 59%, tests 19%, setup 12%, import 9%, transform 1%)
