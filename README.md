@@ -143,12 +143,13 @@ backend/    Express API (routes, services, repositories, worker, tests)
 frontend/   React app
 e2e/        Playwright end-to-end tests
 db/         SQL migrations
-docs/       Decision log, diagrams, screenshots, test evidence
+docs/       SRS, SDD, project report, decision log, test evidence
 ```
 
 ## Documents
 
-- SRS (Deliverable 1) and SDD (Deliverable 2): `SRS_Faza_Fauziyah.doc` and `SDD_SBETS_Faza_Fauziyah.doc`. Both are final and were not changed after submission.
+- SRS (Deliverable 1) and SDD (Deliverable 2): `SRS_Faza_Fauziyah.doc` and `SDD_SBETS_Faza_Fauziyah.doc`.
+- Project report 50% (Deliverable 3): `docs/SBETS_Project_Report.pdf`.
 - Decisions and deviations made during implementation: `docs/decision-log.md`.
 - Test evidence: `docs/test-evidence/`.
 
