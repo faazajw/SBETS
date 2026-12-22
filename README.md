@@ -5,7 +5,7 @@ The Smart Budget & Expense Tracking System is a web application designed to help
 **Deliverable 3 status:** partially developed system. Scope: Authentication and Profile (REQ-AUTH-01 to 13), Transactions (REQ-TRX-01 to 10), Categories (REQ-CAT-01 to 05), Budgets (REQ-BUD-01 to 08). That is 36 of 72 functional requirements (50%, counted per requirement).
 Deferred to Part 2: notifications, reports, charts, export, admin panel.
 
-Automated tests: backend 149, frontend 1, end-to-end 2. (Update these numbers if they change.)
+Automated tests: backend 150, frontend 1, end-to-end 2.
 
 ## Tech stack
 
@@ -155,7 +155,7 @@ docs/       Decision log, diagrams, screenshots, test evidence
 ## Known limitations
 
 - Scope: 36 of 72 functional requirements (counted per requirement). Deferred to Part 2: notifications (REQ-NOT), reports (REQ-RPT), charts (REQ-CHT), export (REQ-EXP), administration (REQ-ADM).
-- Budget alerts and stored monthly summaries are not implemented yet. `updateMonthlySummary` and `evaluateAlerts` are placeholders in the transaction service.
+- Budget alerts and stored monthly summaries are not implemented yet. transactionService.js contains comments marking where updateMonthlySummary and evaluateAlerts will be called in Part 2.
 - Admin users are redirected to a placeholder page (REQ-AUTH-13). The Admin Panel is part of Part 2.
 - Email uses a local SMTP server (Mailpit) for development. The production email provider (TBD-7) is not selected.
 - If deleting the Firebase user fails after the account data is deleted, the orphaned Firebase user is only logged.
